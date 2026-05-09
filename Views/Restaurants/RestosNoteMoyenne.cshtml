@@ -1,0 +1,40 @@
+@model IEnumerable<RestoManager_X.Models.RestosModel.Restaurant>
+
+@{
+    ViewData["Title"] = "Restaurants bien notés";
+}
+
+<h1>Restaurants avec note moyenne &ge; 3.5</h1>
+
+<p>
+    <a asp-action="Index">Retour à la liste des restaurants</a>
+</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Aucun restaurant ne dépasse une note moyenne de 3.5.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Restaurant</th>
+                <th>Ville</th>
+                <th>Spécialité</th>
+                <th>Note Moyenne</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.NomResto</td>
+                    <td>@r.Ville</td>
+                    <td>@r.Specialite</td>
+                    <td>@r.LesAvis!.Average(a => (double)a.Note).ToString("F2") / 5</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
